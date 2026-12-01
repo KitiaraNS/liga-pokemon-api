@@ -3,6 +3,8 @@ package es.daw.ligapokemonapi.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "rol")
 @Getter

@@ -30,6 +30,8 @@ public class Pokemon {
     @Column(nullable = false)
     private LocalDate fechaCaptura;
 
+    //Por defecto ManyToOne es EAGER, pero lo ponemos en Lazy porque
+    //no siempre necesitamos al entrenador.
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "entrenador_id")
     private Entrenador entrenador;

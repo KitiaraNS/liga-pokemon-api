@@ -28,6 +28,8 @@ public class Usuario {
     @Column(nullable = false)
     private boolean activo;
 
+    //Por defecto ManyToMany es Lazy, pero en este caso queremos que sea Eager para
+    //que al hacer login, se carguen los roles del usuario y estén siempre disponibles.
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "usuario_rol",
@@ -35,4 +37,13 @@ public class Usuario {
             inverseJoinColumns = @JoinColumn(name = "rol_id"))
     @Builder.Default
     private Set<Rol> roles = new HashSet<>();
+
+    //-------------------------MÉTODOS HELPER-------------------------
+    public void addRol(Rol rol) {
+        this.roles.add(rol);
+    }
+
+    public void removeRol(Rol rol) {
+        this.roles.remove(rol);
+    }
 }
