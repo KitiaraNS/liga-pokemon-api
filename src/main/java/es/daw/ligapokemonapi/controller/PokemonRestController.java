@@ -1,15 +1,16 @@
 package es.daw.ligapokemonapi.controller;
 
+import es.daw.ligapokemonapi.dto.EntrenadorResponse;
+import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,5 +38,30 @@ public class PokemonRestController {
     @GetMapping("/{id}")
     public ResponseEntity<PokemonResponse> buscar(@PathVariable Long id) {
         return ResponseEntity.ok(pokemonMapper.toDto(pokemonService.buscarPorId(id)));
+    }
+
+    //Reto paso 3 punto 2. Semantica mal, pero funciona.
+    @GetMapping("/entrenador/{id}")
+    public ResponseEntity<List<PokemonResponse>> listarEntrenador(@PathVariable Long id) {
+        List<Pokemon> entidadesPokemon = pokemonService.listarPorEntrenador(id);
+        List<PokemonResponse> respuesta = new ArrayList<>();
+
+        entidadesPokemon.forEach(pokemon-> {
+            respuesta.add(pokemonMapper.toDto(pokemon));
+        });
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @PostMapping()
+    public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest pokemonRequest) {
+        //1. Convertir el DTO PokemonRequest en Entity Pokemon
+        Pokemon pokemon = pokemonMapper.toEntity(pokemonRequest);
+
+        //2.Capturar y me devuelve el objeto capturado
+        Pokemon capturado = pokemonService.capturar(pokemon, pokemonRequest.entrenadorId());
+
+        //3. Pendiente explicar URI
+        return  ResponseEntity.status(HttpStatus.CREATED)
+                .body(pokemonMapper.toDto(capturado));
     }
 }
