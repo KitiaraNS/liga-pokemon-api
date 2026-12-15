@@ -23,4 +23,7 @@ public class EntrenadorService {
         return Optional.of(entrenadorRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id " + id)));
     }
+    public Entrenador crear(Entrenador entrenador){
+        return entrenadorRepository.save(entrenador);
+    }
 }

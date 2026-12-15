@@ -3,6 +3,7 @@ package es.daw.ligapokemonapi.controller;
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
 import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
+import es.daw.ligapokemonapi.dto.PokemonUpdateRequest;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
@@ -63,5 +64,18 @@ public class PokemonRestController {
         //3. Pendiente explicar URI
         return  ResponseEntity.status(HttpStatus.CREATED)
                 .body(pokemonMapper.toDto(capturado));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PokemonResponse> entrenar(@PathVariable Long id,
+                                                    @Valid @RequestBody PokemonUpdateRequest request) {
+        Pokemon entrenado = pokemonService.entrenar(id, request.apodo(), request.nivel());
+        return ResponseEntity.ok(pokemonMapper.toDto(entrenado));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> liberar(@PathVariable Long id) {
+        pokemonService.liberar(id);
+        return ResponseEntity.noContent().build();
     }
 }

@@ -43,6 +43,20 @@ public class PokemonService {
 
         pokemon.setFechaCaptura(LocalDate.now());
         entrenador.addPokemon(pokemon);              // helper del paso 2.5
+        //entrenador.getPokemon().add(pokemon);  // El id falla porque entrenador_id es not null.
+        //pokemon.setEntrenador(entrenador);    // Para añadir el pokemon al entrenador para que no falle.
         return pokemonRepository.save(pokemon);
+    }
+
+    public Pokemon entrenar(Long id, String apodo, Integer nivel) {
+        Pokemon pokemon = buscarPorId(id);           // 404 si no existe (paso 5)
+        pokemon.setApodo(apodo);
+        pokemon.setNivel(nivel);
+        return pokemonRepository.save(pokemon);
+    }
+
+    public void liberar(Long id) {
+        Pokemon pokemon = buscarPorId(id);           // 404 si no existe (paso 5)
+        pokemonRepository.delete(pokemon);
     }
 }
