@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
     public List<Pokemon> findByEntrenadorId(Long entrenadorId);
+
+    boolean existsByEntrenadorId(Long entrenadorId);
 }

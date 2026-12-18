@@ -57,16 +57,16 @@ public class EntrenadorRestController {
     //Es adecuado recibir un optional del servicio? o mejor directamente la entidad?
 
     @GetMapping("/{id}")
-//    public ResponseEntity<EntrenadorResponse>buscarEntrenadorID(@PathVariable Long id){
-//
-//        return ResponseEntity.ok(entrenadorMapper.toDto(entrenadorService.buscarPorId(id).get()));
-//    }
     public ResponseEntity<EntrenadorResponse>buscarEntrenadorID(@PathVariable Long id){
 
-        return entrenadorService.buscarPorId(id)
-                .map(entrenador -> ResponseEntity.ok(entrenadorMapper.toDto(entrenador)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
+        return ResponseEntity.ok(entrenadorMapper.toDto(entrenadorService.buscarPorId(id)));
     }
+//    public ResponseEntity<EntrenadorResponse>buscarEntrenadorID(@PathVariable Long id){
+//
+//        return entrenadorService.buscarPorId(id)
+//                .map(entrenador -> ResponseEntity.ok(entrenadorMapper.toDto(entrenador)))
+//                .orElseGet(() -> ResponseEntity.notFound().build());
+//    }
 
     @GetMapping("/{id}/pokemon")
     public ResponseEntity<List<PokemonResponse>> listarPokemonPorIdEntrenador(@PathVariable("id") Long id){
