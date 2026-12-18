@@ -12,7 +12,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,16 +44,16 @@ public class PokemonRestController {
     }
 
     //Reto paso 3 punto 2. Semantica mal, pero funciona.
-    @GetMapping("/entrenador/{id}")
-    public ResponseEntity<List<PokemonResponse>> listarEntrenador(@PathVariable Long id) {
-        List<Pokemon> entidadesPokemon = pokemonService.listarPorEntrenador(id);
-        List<PokemonResponse> respuesta = new ArrayList<>();
-
-        entidadesPokemon.forEach(pokemon-> {
-            respuesta.add(pokemonMapper.toDto(pokemon));
-        });
-        return ResponseEntity.ok(respuesta);
-    }
+//    @GetMapping("/entrenador/{id}")
+//    public ResponseEntity<List<PokemonResponse>> listarEntrenador(@PathVariable Long id) {
+//        List<Pokemon> entidadesPokemon = pokemonService.listarPorEntrenador(id);
+//        List<PokemonResponse> respuesta = new ArrayList<>();
+//
+//        entidadesPokemon.forEach(pokemon-> {
+//            respuesta.add(pokemonMapper.toDto(pokemon));
+//        });
+//        return ResponseEntity.ok(respuesta);
+//    }
 
     @PostMapping()
     public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest pokemonRequest) {
@@ -61,9 +63,18 @@ public class PokemonRestController {
         //2.Capturar y me devuelve el objeto capturado
         Pokemon capturado = pokemonService.capturar(pokemon, pokemonRequest.entrenadorId());
 
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()   // http://localhost:8080/api/v1/pokemon
+                .path("/{id}")                                       // .../pokemon/{id}
+                .buildAndExpand(capturado.getId())                   // .../pokemon/8
+                .toUri();
         //3. Pendiente explicar URI
-        return  ResponseEntity.status(HttpStatus.CREATED)
-                .body(pokemonMapper.toDto(capturado));
+        //return ResponseEntity.ok(pokemonMapper.toDto(capturado)); //mal porque devuelve un 200
+
+        //201. Con Location
+            return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+        //201. Sin Location
+//        return  ResponseEntity.status(HttpStatus.CREATED)
+//                .body(pokemonMapper.toDto(capturado));
     }
 
     @PutMapping("/{id}")

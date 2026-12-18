@@ -18,8 +18,8 @@ public class EntrenadorMapper {
 
     public Entrenador toEntity(EntrenadorRequest entrenadorRequest) {
         return Entrenador.builder()
-                .nombre(entrenadorRequest.nombre())
-                .ciudad(entrenadorRequest.ciudad())
+                .nombre(entrenadorRequest.nombre().trim())
+                .ciudad(entrenadorRequest.ciudad().trim())
                 .build();
     }
 }
